@@ -1,0 +1,30 @@
+# 构建产物与调试文件
+build*/
+*.o
+*.d
+*.elf
+*.map
+*.bin
+*.hex
+*.su
+compile_commands.json
+*.launch
+
+# 插件生成的、写死本机路径和工具链版本的配置
+.vscode/
+.settings/
+.mxproject
+*.ioc.bak
+stm32*.launch
+
+# clangd / CMake 的索引缓存（含本机绝对路径）
+/.clangd/
+.cache/
+
+# WiFi 账号密码（只留 App/Inc/secrets.example.h 进仓库）
+App/Inc/secrets.h
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+*.log

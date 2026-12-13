@@ -18,11 +18,14 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app_led.h"
+#include "app_uart.h"
+#include "app_dbg.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -86,8 +89,11 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   App_Led_Init();
+  App_Uart_Init();
+  App_Dbg_Init();    /* 打印 fw 版本号 */
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -98,6 +104,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     App_Led_Poll();
+    App_Uart_Poll();
   }
   /* USER CODE END 3 */
 }

@@ -9,6 +9,7 @@ build*/
 *.su
 compile_commands.json
 *.launch
+mx.scratch
 
 # 插件生成的、写死本机路径和工具链版本的配置
 .vscode/
@@ -18,11 +19,13 @@ compile_commands.json
 stm32*.launch
 
 # clangd / CMake 的索引缓存（含本机绝对路径）
-/.clangd/
+# 注意：`.clangd` 是工程配置文件，从一开始就跟踪，不要忽略
 .cache/
 
-# WiFi 账号密码（只留 App/Inc/secrets.example.h 进仓库）
+# 密钥（只留 *.example.h 进仓库）
 App/Inc/secrets.h
+Shared/Inc/ota_key.h
+tools/.ota_key
 
 # 系统杂项
 .DS_Store
